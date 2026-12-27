@@ -1,0 +1,23 @@
+import {cp,rm,readFile,writeFile,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const hash = (text, format='hex') => createHash('sha256').update(text).digest(format);
+// Produce a single-file edition that runs without a server, npm or external resources.
+const html = await readFile('public/index.html','utf8');
+const css = await readFile('public/style.css','utf8');
+const parts = await Promise.all(['catalog.js','core.js','offline.js','app.js'].map(p=>readFile('public/'+p,'utf8')));
+const code = '(()=>{\n' + parts.map(s=>s.replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'')).join('\n') + '\n})();';
+let portable = html.replace(/<link rel="stylesheet" href="style.css">/,'<style>'+css+'</style>').replace(/<script type="module" src="app.js"><\/script>/,'');
+portable = portable.replace("script-src 'self'", "script-src 'sha256-"+hash(code,'base64')+"'").replace("style-src 'self'", "style-src 'sha256-"+hash(css,'base64')+"'").replace("worker-src 'self'", "worker-src 'none'");
+portable = portable.replace(/href="index.html"/g,'href="?"').replace('<a href="security.html">Security & backup guide</a>','<button type="button" id="portable-guide">Security & backup guide</button>');
+const guide=(await readFile('public/security.html','utf8')).match(/<main[^>]*>([\s\S]*?)<\/main>/)[1].replace('<a href="index.html">Return to collection</a>','');
+portable = portable.replace('</body>','<template id="security-guide">'+guide+'</template><script>'+code+'</script></body>');
+await mkdir('portable',{recursive:true});
+await writeFile('portable/Connexus-Offline.html',portable);
+const files=['index.html','style.css','catalog.js','core.js','app.js','offline.js','security.html'];
+const manifest=await Promise.all(files.map(async path=>({path,hash:hash(await readFile('public/'+path))})));
+const workerTemplate=await readFile('sw-template.js','utf8');
+const release=hash(JSON.stringify(manifest)+workerTemplate).slice(0,24);
+await writeFile('public/sw.js',workerTemplate.replace('__ASSET_MANIFEST__',JSON.stringify(manifest)).replace('__RELEASE__',release));
+await rm('dist',{recursive:true,force:true});
+await cp('public','dist',{recursive:true});
+console.log('Built dependency-free online/offline and portable editions: '+release);
