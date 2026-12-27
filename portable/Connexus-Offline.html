@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4bSQGWMnT29zje8XfeRzpkvcsUvGGoaVyprU/QAx7IM='; worker-src 'none'; style-src 'sha256-8mb77ncjW8K10eNRxHDJJLc6+eb85O0/MmmSYGMiFB8='; img-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Connexus · Collection</title><style>/* ELSO reference palette; no runtime CSS or remote font dependencies. */
+:root {
+  color-scheme: dark;
+  --bg: #040507;
+  --panel: #090d14;
+  --hover: #111824;
+  --line: #1b2436;
+  --control: #526078;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #d4af37;
+  --gold-light: #f3e5ab;
+  --cyan: #00f0ff;
+  --crimson: #ff3366;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+::selection { color: var(--bg); background: var(--accent); }
+a { color: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, main:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 4px;
+}
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 200; background: var(--accent); color: var(--bg); padding: .7rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.system-bar {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem 1.5rem;
+  padding: .5rem 4vw; border-bottom: 1px solid var(--line); background: var(--panel);
+  font: .75rem/1.6 var(--mono); letter-spacing: .07em; color: var(--muted);
+}
+.system-bar span:first-child { color: var(--cyan); }
+.system-bar span:last-child { color: var(--accent); }
+header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem max(4vw, calc((100vw - 1320px) / 2));
+  background: #040507eb; border-bottom: 1px solid var(--line); backdrop-filter: blur(14px);
+}
+.brand { max-width: 100%; min-width: 0; display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; }
+.brand-mark {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0;
+  border: 1px solid #d4af3766; border-radius: 8px; color: var(--accent); background: #d4af3712;
+  box-shadow: 0 0 15px #d4af371a; font: 800 1.25rem var(--mono);
+}
+.brand > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.brand-wordmark { display: block; font-weight: 850; font-size: .9rem; letter-spacing: .14em; }
+.brand-subtitle { display: block; font: .75rem/1.6 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.local { font: .75rem/1.6 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--cyan); border: 1px solid #00f0ff4d; border-radius: 4px; background: #00f0ff0d; padding: .45rem .7rem; }
+main { max-width: 1440px; margin: auto; padding: 3.5rem 4vw; min-height: 77vh; }
+h1 { overflow-wrap: anywhere; font-size: clamp(2.25rem, 4.5vw, 4.5rem); font-weight: 850; letter-spacing: -.045em; line-height: 1.08; margin: .6rem 0 1.5rem; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 0 0 .6rem; letter-spacing: -.02em; }
+p { color: var(--muted); }
+.eyebrow { font: .875rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--accent); }
+.intro { isolation: isolate; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; padding: 1rem 0 2rem; border-bottom: 1px solid var(--line); }
+.intro::before { content: ''; position: absolute; z-index: -1; inset: -2rem 0 0; opacity: .22; background-image: radial-gradient(#d4af3766 1px, transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(90deg, #000, transparent); }
+.intro > div { min-width: 0; }
+.intro p { max-width: 42rem; margin-bottom: 0; }
+.gradient-text { display: block; background: linear-gradient(100deg, var(--accent), var(--gold-light) 50%, var(--cyan)); color: transparent; background-clip: text; -webkit-background-clip: text; }
+.count { color: var(--accent); font: 700 clamp(3rem, 6vw, 5rem)/1 var(--mono); border-left: 1px solid var(--line); padding-left: 2rem; }
+.count small { display: block; color: var(--muted); font: .75rem/1.6 var(--mono); letter-spacing: .1em; margin-top: .8rem; text-align: center; }
+.toolbar, .tabs, .actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.toolbar { margin: 1.5rem 0; }
+.toolbar input { flex: 1; min-width: 180px; }
+.toolbar select { width: auto; max-width: 100%; min-width: 180px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.card { display: flex; flex-direction: column; position: relative; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 1.75rem; text-decoration: none; transition: background .18s, border-color .18s, box-shadow .18s; }
+.card:hover { border-color: #d4af3780; background: var(--hover); box-shadow: 0 0 20px #d4af370b; }
+.card p { flex: 1; margin: .3rem 0 1.4rem; }
+.card .tag:last-child { border-top: 1px solid var(--line); padding-top: 1rem; }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.card-top .monogram { margin-bottom: 0; }
+.card-index { color: var(--muted); font: .75rem var(--mono); letter-spacing: .1em; }
+.monogram { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 1px solid #d4af3759; border-radius: 7px; background: #d4af370d; color: var(--accent); font: 700 1.25rem var(--mono); margin-bottom: 1.5rem; }
+.tag { font: .875rem/1.6 var(--mono); color: var(--muted); }
+.card > .tag:not(:last-child) { color: var(--accent); margin-bottom: .5rem; }
+button, input, select, textarea { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--control); border-radius: 5px; padding: .7rem .9rem; }
+button { cursor: pointer; font: 600 .875rem/1.5 var(--mono); min-height: 44px; transition: background .15s, border-color .15s; }
+button:hover { border-color: var(--accent); background: var(--hover); }
+button.primary { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+button.primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+button.danger { background: #ff33661a; color: #ff7899; border-color: #ff336680; }
+button.danger:hover { background: #ff336630; border-color: var(--crimson); }
+button:disabled { opacity: .5; cursor: wait; }
+input, select, textarea { width: 100%; min-width: 0; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+label { display: block; color: #cbd5e1; font: .875rem/1.6 var(--mono); min-width: 0; }
+label input, label textarea, label select { display: block; margin-top: .45rem; font: 1rem/1.5 system-ui, sans-serif; }
+textarea { min-height: 110px; resize: vertical; }
+.tabs { padding: 1.5rem 0 1rem; border-bottom: 1px solid var(--line); }
+.tabs button[aria-pressed=true] { background: #d4af3714; color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px #d4af3712; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.metric { background: var(--panel); border: 1px solid var(--line); padding: 1.2rem 1.4rem; border-radius: 8px; }
+.metric strong { display: block; color: var(--accent); font: 700 2rem/1.4 var(--mono); }
+.metric:nth-child(2) strong { color: var(--cyan); }
+.metric span { color: var(--muted); font: .875rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.records { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.record { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; min-width: 0; }
+.record dl { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr; gap: .6rem 1rem; margin: 1.2rem 0; }
+dt { color: var(--muted); font: .875rem/1.6 var(--mono); overflow-wrap: anywhere; }
+dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.record h2 { overflow-wrap: anywhere; }
+.record .actions { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.empty { border: 1px dashed var(--control); color: var(--muted); padding: 3rem 1rem; text-align: center; grid-column: 1 / -1; border-radius: 8px; }
+.auth { max-width: 540px; margin: 2.5rem auto; background: var(--panel); padding: 2rem; border: 1px solid #d4af3766; border-radius: 12px; box-shadow: 0 0 32px #d4af3709; }
+.auth h2 { color: var(--gold-light); }
+.auth label { margin: 1rem 0; }
+.auth form > button { width: 100%; margin-top: .5rem; }
+dialog { width: min(700px, 94vw); max-height: 90dvh; background: var(--panel); color: var(--ink); border: 1px solid #d4af3766; border-radius: 12px; padding: 2rem; box-shadow: 0 24px 100px #000b; }
+dialog::backdrop { background: #040507d9; backdrop-filter: blur(5px); }
+dialog form { display: grid; gap: 1rem; }
+.dialoghead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+.dialoghead h2 { margin: 0; color: var(--gold-light); }
+.formgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.wide { grid-column: 1 / -1; }
+#notice { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--hover); color: var(--ink); border: 1px solid #00f0ff80; padding: .8rem 1.2rem; border-radius: 6px; width: max-content; max-width: 90vw; z-index: 100; display: none; box-shadow: 0 10px 30px #0009; }
+.security { max-width: 850px; }
+.security h2 { margin-top: 2rem; color: var(--gold-light); }
+.security code { color: var(--cyan); }
+.security li { margin: .6rem 0; }
+.hint { font-size: .875rem; }
+.result { color: var(--cyan); font: 600 .875rem/1.6 var(--mono); }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 4vw; border-top: 1px solid var(--line); color: var(--muted); font: .875rem/1.6 var(--mono); }
+footer a:hover { color: var(--accent); }
+@media (max-width: 950px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .records { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  header { padding: 1rem 4vw; flex-wrap: wrap; }
+  .brand > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.brand-wordmark { font-size: .8rem; }
+  .brand-subtitle { font-size: .75rem; }
+  .local { font-size: .75rem; }
+  .system-bar { justify-content: flex-start; gap: .25rem 1rem; }
+  main { padding-top: 2rem; }
+  .intro { align-items: start; }
+  .count { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .summary { gap: .5rem; }
+  .metric { padding: .8rem; }
+  .metric strong { font-size: 1.5rem; }
+  .metric span { font-size: .875rem; }
+  .formgrid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .auth { padding: 1.4rem; }
+  .toolbar select { flex: 1; }
+  footer { flex-direction: column; align-items: start; }
+  dialog { padding: 1.3rem; }
+  .record dl { grid-template-columns: 1fr; gap: .25rem; }
+  .record dd { margin-bottom: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .gradient-text { color: CanvasText; background: none; } }
+
+.dialog-feedback { color: #ff7899; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .875rem; }
+</style></head><body><a class="skip-link" href="#main">Skip to workspace</a><div class="system-bar" aria-label="Collection capabilities"><span>COLLECTION v1.2</span><span id="offline-status" role="status">Preparing offline access…</span><span>AES-256-GCM VAULTS</span></div><header><a class="brand" href="?"><span class="brand-mark" aria-hidden="true">C</span><span><span class="brand-wordmark">CONNEXUS SYSTEMS</span><span class="brand-subtitle">OPERATIONS COLLECTION</span></span></a><span class="local" id="vault-status">12 local workspaces</span></header><main id="main" tabindex="-1"></main><dialog id="dialog"></dialog><p id="notice" role="status" aria-live="polite"></p><footer><span>CONNEXUS / LOCAL OPERATIONS</span><button type="button" id="portable-guide">Security & backup guide</button></footer><template id="security-guide"><div class="eyebrow">Know your boundaries</div><h1>Your vault, your responsibility.</h1><p>Each workspace stores an encrypted vault in this browser. Records stay on this device; there is no record sync, server database, payment processing, telemetry, map service, or AI integration.</p><h2>What is protected</h2><p>Records are encrypted with AES-256-GCM. A unique 32-byte salt and PBKDF2-HMAC-SHA-512 with 310,000 iterations derive the key from your passphrase. Every save uses a fresh random 12-byte IV. The version, workspace ID, and revision are authenticated with the encrypted payload. Keys are not extractable through the CryptoKey API; passphrases and keys are not persisted.</p><p>Locked browser storage and exported backups contain ciphertext. Import files must match the workspace, envelope and record schemas. Imported text is rendered as text. No external dependencies are loaded and the page content security policy blocks outgoing fetches. The service worker can fetch same-origin application assets for installation and updates only; it does not receive vault data.</p><h2>What remains exposed</h2><p>A strong, unique passphrase is essential: an attacker with a backup can guess passwords offline. This app cannot protect against a compromised device, malicious extension, browser memory inspection, or modified application code. Records are visible in memory and on screen while unlocked. JavaScript cannot guarantee erasure of memory. Workspace names, vault size, revisions, and usage may be observable. Workspaces have separate keys but share an origin; they are not independent security sandboxes.</p><p>This collection is for individual local use. It has no roles, multi-user authorization, externally anchored audit history, rollback detection, or compliance certification. A revision guard prevents accidental concurrent edits; it is not an anti-tampering audit system. Do not use it as the only record for regulated or mission-critical workflows.</p><h2>Lock behavior</h2><p>Vaults lock after five minutes without interaction, immediately when the page becomes hidden, and when leaving the page. Browser scheduling and operating-system behavior can delay event delivery. Use Lock vault before leaving a device unattended. Changing another tab's vault locks the current workspace.</p><h2>Backups and recovery</h2><ol><li>Create a unique passphrase of at least 20 characters and retain it securely. There is no password reset.</li><li>Use Export backup regularly. The downloaded JSON is encrypted; store a second copy somewhere you control.</li><li>To recover on another device, open the same workspace, create a new vault, choose Restore backup, and enter the backup's original passphrase.</li><li>Restore merges records and rejects any conflicting record ID. It never silently replaces existing records. To recover a full snapshot, restore into an empty vault on a separate browser profile.</li></ol><p>Changing the passphrase re-encrypts the current vault. Previously exported backups retain their old passphrase. Clearing browser data, switching browser profiles, or moving to another origin changes access to local records. Export first. Private browsing may erase records when its session ends.</p><h2>Online and offline use</h2><p>Open the website once while connected and wait for “Offline ready.” The browser verifies and caches only the bundled application files. You can then reload the collection and work without a connection. Encrypted vaults remain in browser storage, outside the application cache. The cache is checked against the installed release’s SHA-256 manifest on every read. A failed check blocks that asset.</p><p>Updates are installed as complete verified releases and wait until all collection tabs close. Close locked collection tabs and reopen to use an available update. There is no forced update while a vault is open. These checks detect corrupted or mixed assets; they cannot defend against an attacker who controls the server and replaces both code and its manifest.</p><p>The downloadable <strong>Connexus-Offline.html</strong> includes all 12 workspaces, styles, encryption code and this guide in one file. Open it in a browser that supports local-file Web Crypto, Web Locks and storage. No installation or server is required. Some mobile file viewers disable JavaScript or local-file storage: use the cached HTTPS edition there. Keep the portable filename and location stable; file URL storage behavior is browser-specific.</p><p>Online, localhost and portable editions have separate browser storage. Transfer records using an encrypted backup and its passphrase. No records sync automatically. Losing browser storage or application caches can remove offline availability; retain both the portable file and exported backups. An offline app cannot check whether your online account or sharing permission was revoked; your local vault passphrase is its access control.</p><h2>Compatibility</h2><p>Use a current browser with Web Crypto and Web Locks over HTTPS or localhost. The downloadable source includes a localhost server. Direct file opening is supported by the dedicated portable edition; do not open the modular index.html as a file URL. The supplied older Connexus files use a different format; importing their vaults requires a reviewed migration that is not included here.</p><h2>Verification</h2><p>The source package includes automated encryption, tamper rejection, schema-validation and browser workflow tests. These are engineering checks, not an independent security audit.</p></template><script>(()=>{
+const f=(key,label,type='text',options)=>({key,label,type,options});
+const status=(options)=>f('status','Status','select',options);
+const due=f('due','Due date','date');
+const owner=f('owner','Responsible person');
+const notes=f('notes','Notes','textarea');
+const apps=[
+{id:'verdant',name:'Verdant',category:'Field service',symbol:'V',color:'#55ddac',description:'Landscape jobs, irrigation systems and seasonal care.',tabs:[{id:'sites',name:'Sites',fields:[f('title','Site name'),f('address','Address'),f('contact','Contact'),f('system','Irrigation / landscape details'),notes]},{id:'jobs',name:'Jobs',fields:[f('title','Job'),f('site','Site'),status(['Scheduled','In progress','Completed','Cancelled']),due,owner,f('hours','Estimated hours','number'),notes]}]},
+{id:'torque',name:'Torque',category:'Field service',symbol:'T',color:'#ffad61',description:'Vehicle intake, diagnostics and repair work orders.',tabs:[{id:'vehicles',name:'Vehicles',fields:[f('title','Vehicle / unit'),f('vin','VIN / serial'),f('contact','Customer'),f('mileage','Mileage','number'),notes]},{id:'orders',name:'Work orders',fields:[f('title','Repair'),f('vehicle','Vehicle'),status(['Checked in','Diagnosing','In repair','Awaiting parts','Ready','Picked up']),due,owner,f('parts','Parts required'),notes]}]},
+{id:'estate',name:'Estate',category:'Property',symbol:'E',color:'#8cafff',description:'Properties, occupancy records and maintenance requests.',tabs:[{id:'properties',name:'Properties',fields:[f('title','Property'),f('address','Address'),f('contact','Occupant / contact'),f('inspection','Next inspection','date'),notes]},{id:'maintenance',name:'Maintenance',fields:[f('title','Request'),f('property','Property'),status(['Reported','Assigned','In progress','Resolved']),due,owner,f('priority','Priority','select',['Routine','High','Urgent']),notes]}]},
+{id:'climate',name:'Climate',category:'Field service',symbol:'C',color:'#67d8ec',description:'HVAC assets, service visits and filter schedules.',tabs:[{id:'systems',name:'Systems',fields:[f('title','System'),f('site','Site'),f('serial','Model / serial'),f('filter','Filter specification'),f('next','Next service','date'),notes]},{id:'visits',name:'Service visits',fields:[f('title','Visit'),f('system','System'),status(['Scheduled','In progress','Completed']),due,owner,f('readings','Measurements and units'),notes]}]},
+{id:'stock',name:'Stock',category:'Operations',symbol:'S',color:'#dfb176',description:'Parts inventory, quantities and reorder queues.',tabs:[{id:'items',name:'Inventory',fields:[f('title','Item'),f('sku','SKU'),f('location','Location'),f('quantity','Quantity','number'),f('minimum','Reorder threshold','number'),f('supplier','Supplier'),notes]},{id:'requests',name:'Restock requests',fields:[f('title','Request'),f('item','Item / SKU'),f('quantity','Quantity','number'),status(['Needed','Requested','Received']),due,owner,notes]}]},
+{id:'forge',name:'Forge',category:'Operations',symbol:'F',color:'#f28483',description:'Tools, equipment checks and service history.',tabs:[{id:'assets',name:'Assets',fields:[f('title','Asset'),f('serial','Serial / tag'),f('location','Location'),status(['Available','Checked out','In service','Retired']),f('next','Next inspection','date'),owner,notes]},{id:'service',name:'Service log',fields:[f('title','Service entry'),f('asset','Asset'),f('date','Service date','date'),f('result','Result','select',['Pass','Attention required','Removed from service']),owner,notes]}]},
+{id:'dispatch',name:'Dispatch',category:'Operations',symbol:'D',color:'#b6a1ff',description:'Schedule field assignments and track delivery.',tabs:[{id:'assignments',name:'Assignments',fields:[f('title','Assignment'),f('site','Destination / site'),owner,due,f('time','Start time','time'),status(['Scheduled','In progress','Completed','Cancelled']),notes]},{id:'crew',name:'Crew',fields:[f('title','Name'),f('role','Role'),f('contact','Contact'),status(['Available','Assigned','Off duty']),notes]}]},
+{id:'ledger',name:'Ledger',category:'Operations',symbol:'L',color:'#98d08f',description:'Manual estimates and expense records. No payments.',tabs:[{id:'estimates',name:'Estimates',fields:[f('title','Estimate'),f('client','Client'),f('quantity','Quantity','number'),f('rate','Unit rate','number'),f('currency','Currency','select',['USD','EUR','GBP','CAD']),status(['Draft','Sent','Accepted','Declined']),notes]},{id:'expenses',name:'Expenses',fields:[f('title','Expense'),f('amount','Amount','number'),f('currency','Currency','select',['USD','EUR','GBP','CAD']),f('date','Date','date'),f('category','Category'),notes]}]},
+{id:'beacon',name:'Beacon',category:'Governance',symbol:'B',color:'#ffcd69',description:'Incidents, evidence references and follow-up actions.',tabs:[{id:'incidents',name:'Incidents',fields:[f('title','Incident'),f('date','Observed date','date'),f('severity','Severity','select',['Low','Moderate','High','Critical']),status(['Open','Investigating','Contained','Closed']),owner,f('evidence','Evidence references'),notes]},{id:'actions',name:'Actions',fields:[f('title','Action'),f('incident','Incident reference'),status(['Planned','In progress','Completed']),due,owner,notes]}]},
+{id:'sentinel',name:'Sentinel',category:'Governance',symbol:'N',color:'#fc879e',description:'Risks, mitigation controls and review decisions.',tabs:[{id:'risks',name:'Risk register',fields:[f('title','Risk'),f('likelihood','Likelihood (1–5)','score'),f('impact','Impact (1–5)','score'),status(['Open','Mitigating','Accepted','Closed']),owner,due,notes]},{id:'controls',name:'Controls',fields:[f('title','Control'),f('risk','Risk reference'),f('evidence','Evidence reference'),status(['Proposed','Implemented','Verified','Failed']),owner,due,notes]}]},
+{id:'atelier',name:'Atelier',category:'Knowledge',symbol:'A',color:'#dba5ef',description:'Project deliverables, decisions and acceptance criteria.',tabs:[{id:'deliverables',name:'Deliverables',fields:[f('title','Deliverable'),f('project','Project'),f('criteria','Acceptance criteria','textarea'),status(['Planned','In progress','Review','Accepted']),due,owner,notes]},{id:'decisions',name:'Decisions',fields:[f('title','Decision'),f('date','Date','date'),f('rationale','Rationale','textarea'),f('alternatives','Alternatives considered','textarea'),owner,notes]}]},
+{id:'archive',name:'Archive',category:'Knowledge',symbol:'R',color:'#8ec8bd',description:'Reference notes, source provenance and commitments.',tabs:[{id:'notes',name:'Notes',fields:[f('title','Title'),f('source','Source reference'),f('date','As-of date','date'),f('tags','Tags'),notes]},{id:'commitments',name:'Commitments',fields:[f('title','Commitment'),owner,due,status(['Open','In progress','Completed','Cancelled']),notes]}]}
+];
+
+const VERSION=1, ITERATIONS=310000, MAX_BYTES=5*1024*1024;
+const encode=new TextEncoder(), decode=new TextDecoder('utf-8',{fatal:true});
+const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+function b64(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s)}
+function unb64(s){if(typeof s!=='string'||s.length>MAX_BYTES*1.4||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error('Invalid backup encoding');return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function validateEnvelope(e,app){if(!exact(e,['version','app','revision','salt','iv','ciphertext'])||e.version!==VERSION||e.app!==app||!Number.isSafeInteger(e.revision)||e.revision<1)throw Error('Incompatible vault');if(unb64(e.salt).length!==32||unb64(e.iv).length!==12||unb64(e.ciphertext).length<16)throw Error('Invalid encrypted vault');return e}
+async function derive(pass,salt){const k=await crypto.subtle.importKey('raw',encode.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-512'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(data,key,salt,app,revision){const iv=crypto.getRandomValues(new Uint8Array(12));const aad=encode.encode(JSON.stringify([VERSION,app,revision]));const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,encode.encode(JSON.stringify(data)));return {version:VERSION,app,revision,salt:b64(salt),iv:b64(iv),ciphertext:b64(new Uint8Array(ciphertext))}}
+async function open(e,key,app){validateEnvelope(e,app);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv),additionalData:encode.encode(JSON.stringify([VERSION,app,e.revision]))},key,unb64(e.ciphertext));return JSON.parse(decode.decode(plain))}
+function fresh(app){return {version:VERSION,app:app.id,records:Object.fromEntries(app.tabs.map(t=>[t.id,[]]))}}
+function validateData(d,app){if(!exact(d,['version','app','records'])||d.version!==VERSION||d.app!==app.id||!exact(d.records,app.tabs.map(t=>t.id)))throw Error('Unsupported record schema');const ids=new Set();for(const tab of app.tabs){const list=d.records[tab.id];if(!Array.isArray(list)||list.length>2000)throw Error('Record limit exceeded');for(const r of list){if(!exact(r,['id','created','updated',...tab.fields.map(f=>f.key)])||typeof r.id!=='string'||!/^[a-f0-9-]{36}$/.test(r.id)||ids.has(r.id))throw Error('Invalid record identity');ids.add(r.id);for(const k of ['created','updated'])if(typeof r[k]!=='string'||!/^\d{4}-\d\d-\d\dT/.test(r[k])||!Number.isFinite(Date.parse(r[k])))throw Error('Invalid timestamp');for(const f of tab.fields){const v=r[f.key];if(typeof v!=='string'||v.length>(f.type==='textarea'?10000:1000))throw Error('Invalid '+f.label);if(f.key==='title'&&!v.trim())throw Error('Title is required');if(v&&f.options&&!f.options.includes(v))throw Error('Invalid '+f.label);if(v&&['number','score'].includes(f.type)&&(!Number.isFinite(Number(v))||Number(v)<0||Number(v)>1e12))throw Error('Invalid '+f.label);if(v&&f.type==='score'&&(!Number.isInteger(Number(v))||Number(v)<1||Number(v)>5))throw Error('Score must be 1–5');if(v&&f.type==='date'&&(!/^\d{4}-\d\d-\d\d$/.test(v)||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v))throw Error('Invalid date');if(v&&f.type==='time'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v))throw Error('Invalid time')}}}if(encode.encode(JSON.stringify(d)).length>MAX_BYTES)throw Error('Vault is too large');return d}
+
+// Offline setup caches application assets only. Vault records never enter Cache Storage.
+const offlineStatusNode = document.getElementById('offline-status');
+const setStatus = text => { if (offlineStatusNode) offlineStatusNode.textContent = text; };
+if (location.protocol === 'file:') {
+  setStatus('Portable · offline ready');
+} else if ('serviceWorker' in navigator && isSecureContext) {
+  setStatus('Preparing offline access…');
+  navigator.serviceWorker.register('./sw.js', {scope: './', updateViaCache: 'none'}).then(reg => {
+    let ready = false;
+    const show = () => { if (!ready) return; setStatus(reg.waiting ? 'Update ready · close all collection tabs' : navigator.onLine ? 'Offline ready' : 'Offline mode · ready'); };
+    navigator.serviceWorker.ready.then(() => {ready=true;show()});
+    reg.addEventListener('updatefound', () => { const worker=reg.installing;worker?.addEventListener('statechange', () => {
+      if (worker.state === 'redundant' && !reg.active) setStatus('Offline setup failed · use the portable file');
+      show();
+    })});
+    addEventListener('online', show);
+    addEventListener('offline', show);
+  }).catch(() => setStatus('Offline setup unavailable · use the portable file'));
+} else {
+  setStatus('Use the portable file for offline access');
+}
+
+
+
+
+const $=id=>document.getElementById(id), main=$('main'), dialog=$('dialog');
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function button(text,fn,cls){const n=node('button',text,cls);n.type='button';n.addEventListener('click',fn);return n}
+function notify(s){if(dialog.open){let feedback=$('dialog-feedback');if(!feedback){feedback=node('p',undefined,'dialog-feedback');feedback.id='dialog-feedback';feedback.setAttribute('role','alert');dialog.append(feedback)}feedback.textContent=s}$('notice').textContent=s;$('notice').style.display='block';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').style.display='none',6000)}
+let noticeTimer,idle,background,key=null,salt=null,data=null,revision=0,snapshot=null,epoch=0,busy=false;
+const app=apps.find(a=>a.id===new URL(location.href).searchParams.get('app'));
+let tab=app?.tabs[0],query='',statusFilter='All',editId=null;
+const storage=app?'connexus-v1-'+app.id:'';
+dialog.addEventListener('close',()=>dialog.replaceChildren());
+function arm(){clearTimeout(idle);if(key)idle=setTimeout(()=>lock('Locked after 5 minutes of inactivity.'),5*60*1000)}
+['pointerdown','keydown'].forEach(e=>document.addEventListener(e,arm,{passive:true}));
+document.addEventListener('visibilitychange',()=>{clearTimeout(background);if(document.hidden){if(key)lock('Locked when the page became hidden.');else{epoch++;document.querySelectorAll('input[type=password]').forEach(input=>input.value='')}}else arm()});
+window.addEventListener('pagehide',()=>{key=null;data=null;salt=null;snapshot=null;epoch++;clearTimeout(idle);clearTimeout(background);dialog.close();main.replaceChildren();dialog.replaceChildren()});
+window.addEventListener('pageshow',event=>{if(event.persisted){busy=false;if(app)lock();else home()}});
+window.addEventListener('storage',e=>{if(key&&e.key===storage)lock('Vault changed in another tab. Unlock to load the latest version.')});
+function lock(message){epoch++;key=null;salt=null;data=null;revision=0;snapshot=null;query='';statusFilter='All';editId=null;clearTimeout(idle);clearTimeout(background);dialog.close();dialog.replaceChildren();auth();if(message)notify(message)}
+function fail(e){notify(e?.message||'The operation failed.')}
+async function run(btn,fn){if(busy)return;busy=true;if(btn)btn.disabled=true;try{await fn()}catch(e){fail(e)}finally{busy=false;if(btn)btn.disabled=false}}
+function modal(title){dialog.replaceChildren();const head=node('div',undefined,'dialoghead');const h=node('h2',title);h.id='dialog-title';dialog.setAttribute('aria-labelledby',h.id);head.append(h,button('Close',()=>dialog.close()));dialog.append(head);dialog.showModal()}
+function field(f,value=''){const label=node('label',f.label);const n=document.createElement(f.type==='textarea'?'textarea':f.type==='select'?'select':'input');n.name=f.key;if(f.options)f.options.forEach(o=>{const opt=node('option',o);opt.value=o;n.append(opt)});if(n.tagName==='INPUT')n.type=['number','score'].includes(f.type)?'number':f.type;n.value=value||(f.options?.[0]??'');n.maxLength=f.type==='textarea'?10000:1000;if(['number','score'].includes(f.type)){n.min=f.type==='score'?'1':'0';n.max=f.type==='score'?'5':'1000000000000';n.step=f.type==='score'?'1':'any'}if(f.key==='title')n.required=true;label.append(n);if(f.type==='textarea')label.className='wide';return label}
+function cardTop(a){const top=node('div',undefined,'card-top');top.append(node('div',a.symbol,'monogram'),node('span','MODULE '+String(apps.indexOf(a)+1).padStart(2,'0'),'card-index'));return top}
+function collectionTitle(){const title=node('h1','One collection.');title.append(node('span','Twelve workspaces.','gradient-text'));return title}
+function home(){main.replaceChildren();const intro=node('div',undefined,'intro'),left=node('div');left.append(node('div','Your operational toolkit','eyebrow'),collectionTitle(),node('p','Manage the work that keeps things running. Choose a tool, create a private vault, and keep control of your records.'));const count=node('div',String(apps.length),'count');count.append(node('small','WORKSPACES'));intro.append(left,count);main.append(intro);const tools=node('div',undefined,'toolbar'),search=node('input');search.type='search';search.placeholder='Find a workspace';search.setAttribute('aria-label','Find a workspace');const category=node('select');category.setAttribute('aria-label','Workspace category');['All categories',...new Set(apps.map(a=>a.category))].forEach(c=>category.append(node('option',c)));tools.append(search,category);const grid=node('div',undefined,'grid');const draw=()=>{grid.replaceChildren();for(const a of apps.filter(a=>(category.value==='All categories'||a.category===category.value)&&(a.name+' '+a.description).toLowerCase().includes(search.value.toLowerCase()))){const link=node('a',undefined,'card');link.href='?app='+a.id;link.append(cardTop(a),node('span',a.category,'tag'),node('h2',a.name),node('p',a.description),node('span',a.tabs.map(t=>t.name).join(' · '),'tag'));grid.append(link)}if(!grid.children.length)grid.append(node('p','No matching workspaces.'))};search.oninput=draw;category.onchange=draw;main.append(tools,grid);draw()}
+function auth(){if(!app)return home();$('vault-status').textContent='Vault locked';main.replaceChildren();document.title='Connexus '+app.name;main.append(node('div',app.category,'eyebrow'),node('h1',app.name),node('p',app.description));const box=node('section',undefined,'auth');let exists;try{exists=!!localStorage.getItem(storage)}catch{box.append(node('h2','Browser storage is unavailable'),node('p','Enable storage for this origin to use a vault.'));main.append(box);return}box.append(node('h2',exists?'Unlock your vault':'Create your vault'),node('p',exists?'Your passphrase decrypts this workspace on this device.':'Use a unique passphrase of at least 20 characters. It cannot be recovered if lost.'));if(!crypto.subtle||!navigator.locks){box.append(node('p','This browser needs HTTPS or localhost, Web Crypto, and Web Locks.'));main.append(box);return}const form=node('form'),label=node('label','Passphrase'),pass=node('input');pass.type='password';pass.required=true;pass.minLength=exists?1:20;pass.maxLength=256;pass.autocomplete=exists?'current-password':'new-password';label.append(pass);form.append(label);let confirmPass;if(!exists){const l=node('label','Confirm passphrase');confirmPass=node('input');confirmPass.type='password';confirmPass.required=true;confirmPass.autocomplete='new-password';l.append(confirmPass);form.append(l)}const submit=node('button',exists?'Unlock vault':'Create encrypted vault','primary');submit.type='submit';form.append(submit);form.onsubmit=e=>{e.preventDefault();run(submit,async()=>{const token=epoch;const secret=pass.value;if(!exists&&(secret.length<20||secret!==confirmPass.value))throw Error('Passphrases must match and contain at least 20 characters.');const result=await navigator.locks.request(storage,async()=>{const raw=localStorage.getItem(storage);if(exists){if(!raw)throw Error('Vault no longer exists. Reload this page.');const env=validateEnvelope(JSON.parse(raw),app.id),s=unb64(env.salt),k=await derive(secret,s);let d;try{d=validateData(await open(env,k,app.id),app)}catch{throw Error('Passphrase is incorrect, or this vault is invalid.')}return {k,s,d,r:env.revision,raw}}if(raw)throw Error('A vault already exists. Reload to unlock it.');const s=crypto.getRandomValues(new Uint8Array(32)),k=await derive(secret,s),d=fresh(app);const rawNew=JSON.stringify(await seal(d,k,s,app.id,1));if(token!==epoch)throw Error('Page hidden. Retry creation when visible.');localStorage.setItem(storage,rawNew);return {k,s,d,r:1,raw:rawNew}});if(token!==epoch)return;key=result.k;salt=result.s;data=result.d;revision=result.r;snapshot=result.raw;pass.value='';if(confirmPass)confirmPass.value='';workspace();arm()})};box.append(form,node('p','Only encrypted records are saved. Export regular backups; clearing browser storage removes your vault.','hint'));main.append(box)}
+async function commit(next,newKey=key,newSalt=salt){validateData(next,app);const token=epoch,expected=revision;await navigator.locks.request(storage,async()=>{if(token!==epoch||!key)throw Error('Vault locked. Unlock and retry.');const stored=localStorage.getItem(storage);const current=stored?JSON.parse(stored):null;if(stored!==snapshot||!current||current.revision!==expected)throw Error('Vault changed. Lock and unlock before editing.');const env=await seal(next,newKey,newSalt,app.id,expected+1);if(token!==epoch||!key)throw Error('Vault locked. No changes saved.');const written=JSON.stringify(env);localStorage.setItem(storage,written);snapshot=written;data=next;key=newKey;salt=newSalt;revision=expected+1});arm()}
+function download(text,name){const u=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=node('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function backup(){run(null,async()=>{if(!key)throw Error('Unlock first.');await navigator.locks.request(storage,()=>{const raw=localStorage.getItem(storage);if(raw!==snapshot||JSON.parse(raw).revision!==revision)throw Error('Vault changed. Unlock again.');download(raw,'connexus-'+app.id+'-'+new Date().toISOString().slice(0,10)+'.vault.json');notify('Encrypted backup exported.')})})}
+function restore(){modal('Restore encrypted backup');const form=node('form'),l=node('label','Backup file'),file=node('input');file.type='file';file.accept='.json';file.required=true;l.append(file);const pl=node('label','Backup passphrase'),pass=node('input');pass.type='password';pass.required=true;pass.maxLength=256;pl.append(pass);const mode=node('p','Adds records from a backup of this workspace. Conflicting record IDs are rejected; your existing records are preserved.','hint');const submit=node('button','Validate and merge','primary');submit.type='submit';form.append(mode,l,pl,submit);form.onsubmit=e=>{e.preventDefault();run(submit,async()=>{const token=epoch;const f=file.files[0];if(f.size>MAX_BYTES*1.4)throw Error('Backup is too large.');const env=validateEnvelope(JSON.parse(await f.text()),app.id);const k=await derive(pass.value,unb64(env.salt));let imported;try{imported=validateData(await open(env,k,app.id),app)}catch{throw Error('Incorrect backup passphrase or invalid backup.')}if(token!==epoch||!key)throw Error('Vault locked.');const next=structuredClone(data);const ids=new Set(Object.values(next.records).flat().map(r=>r.id));let added=0;for(const t of app.tabs)for(const r of imported.records[t.id]){if(ids.has(r.id))throw Error('Conflicting record ID. Merge cancelled; no records changed.');ids.add(r.id);next.records[t.id].push(r);added++}await commit(next);pass.value='';dialog.close();workspace();notify(added+' records restored.')})};dialog.append(form)}
+function changePass(){modal('Change vault passphrase');const form=node('form'),l=node('label','New passphrase (20+ characters)'),p=node('input');p.type='password';p.minLength=20;p.maxLength=256;p.required=true;p.autocomplete='new-password';l.append(p);const cl=node('label','Confirm new passphrase'),c=node('input');c.type='password';c.required=true;c.autocomplete='new-password';cl.append(c);const submit=node('button','Re-encrypt vault','primary');submit.type='submit';form.append(l,cl,submit);form.onsubmit=e=>{e.preventDefault();run(submit,async()=>{const token=epoch;if(p.value.length<20||p.value.length>256||p.value!==c.value)throw Error('Use matching passphrases of 20–256 characters.');const s=crypto.getRandomValues(new Uint8Array(32)),k=await derive(p.value,s);if(token!==epoch||!key)throw Error('Vault locked.');await commit(structuredClone(data),k,s);p.value='';c.value='';dialog.close();notify('Passphrase changed. Previous backups still use their original passphrase.')})};dialog.append(form)}
+function editor(record){editId=record?.id||null;const editingTab=tab;modal((record?'Edit record':'Add record')+' · '+tab.name);const form=node('form'),fields=node('div',undefined,'formgrid');tab.fields.forEach(f=>fields.append(field(f,record?.[f.key]||'')));const save=node('button','Save record','primary');save.type='submit';form.append(fields,save);form.onsubmit=e=>{e.preventDefault();run(save,async()=>{if(!key)throw Error('Vault locked.');const now=new Date().toISOString();const r={id:editId||crypto.randomUUID(),created:record?.created||now,updated:now};const values=new FormData(form);editingTab.fields.forEach(f=>r[f.key]=String(values.get(f.key)||'').trim());const next=structuredClone(data),list=next.records[editingTab.id],index=list.findIndex(x=>x.id===r.id);if(index<0)list.push(r);else list[index]=r;await commit(next);dialog.close();workspace();notify('Record saved.')})};dialog.append(form);form.querySelector('input')?.focus()}
+function remove(record){modal('Delete record?');dialog.append(node('p','Delete “'+record.title+'”? Export a backup first if you may need it later.'),button('Delete record',()=>run(null,async()=>{const next=structuredClone(data);next.records[tab.id]=next.records[tab.id].filter(r=>r.id!==record.id);await commit(next);dialog.close();workspace();notify('Record deleted.')}),'danger'))}
+function special(r){if(app.id==='stock'&&tab.id==='items'&&r.quantity!==''&&r.minimum!==''&&Number(r.quantity)<=Number(r.minimum))return 'Reorder needed';if(app.id==='sentinel'&&tab.id==='risks'&&r.likelihood&&r.impact)return 'Risk score: '+Number(r.likelihood)*Number(r.impact)+' / 25';if(app.id==='ledger'&&tab.id==='estimates'&&r.quantity!==''&&r.rate!=='')return 'Estimate total: '+new Intl.NumberFormat('en',{style:'currency',currency:r.currency}).format(Number(r.quantity)*Number(r.rate));return ''}
+function workspace(){if(!key)return auth();$('vault-status').textContent='Vault unlocked';main.replaceChildren();main.append(node('div',app.category+' / Encrypted workspace','eyebrow'),node('h1',app.name));const controls=node('div',undefined,'actions');controls.append(button('Export backup',backup),button('Restore backup',restore),button('Change passphrase',changePass),button('Lock vault',()=>lock()));main.append(controls);const tabs=node('nav',undefined,'tabs');tabs.setAttribute('aria-label','Workspace sections');app.tabs.forEach(t=>{const b=button(t.name,()=>{tab=t;query='';statusFilter='All';workspace()});b.setAttribute('aria-pressed',String(tab.id===t.id));tabs.append(b)});main.append(tabs);const list=data.records[tab.id];const metrics=node('div',undefined,'summary');const date=new Date();const today=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');const overdue=list.filter(r=>r.due&&r.due<today&&!['Completed','Closed','Resolved','Accepted','Cancelled','Received','Picked up'].includes(r.status));for(const [v,l] of [[list.length,tab.name],[overdue.length,'Overdue'],[app.tabs.reduce((n,t)=>n+data.records[t.id].length,0),'Workspace records']]){const m=node('div',undefined,'metric');m.append(node('strong',String(v)),node('span',l));metrics.append(m)}main.append(metrics);const bar=node('div',undefined,'toolbar'),search=node('input');search.type='search';search.value=query;search.placeholder='Search records';search.setAttribute('aria-label','Search records');bar.append(search);const sf=tab.fields.find(f=>f.key==='status');let select;if(sf){select=node('select');select.setAttribute('aria-label','Filter status');['All',...sf.options].forEach(s=>select.append(node('option',s)));select.value=statusFilter;bar.append(select)}bar.append(button('Add record',()=>editor(),'primary'));main.append(bar);const records=node('div',undefined,'records');const draw=()=>{records.replaceChildren();const filtered=list.filter(r=>Object.values(r).join(' ').toLowerCase().includes(query.toLowerCase())&&(statusFilter==='All'||r.status===statusFilter));for(const r of filtered){const card=node('article',undefined,'record');card.append(node('h2',r.title));const extra=special(r);if(extra)card.append(node('p',extra,'result'));const dl=node('dl');for(const f of tab.fields.filter(f=>f.key!=='title'&&r[f.key]))dl.append(node('dt',f.label),node('dd',r[f.key]));card.append(dl);const actions=node('div',undefined,'actions');actions.append(button('Edit',()=>editor(r)),button('Delete',()=>remove(r),'danger'));const final=sf?.options.find(s=>['Completed','Closed','Resolved','Received','Picked up','Accepted','Verified'].includes(s));if(final&&r.status!==final)actions.append(button('Mark '+final.toLowerCase(),()=>run(null,async()=>{const next=structuredClone(data);const target=next.records[tab.id].find(x=>x.id===r.id);target.status=final;target.updated=new Date().toISOString();await commit(next);workspace()})));card.append(actions);records.append(card)}if(!filtered.length)records.append(node('div',list.length?'No records match your filters.':'No records yet. Add your first record to begin.','empty'))};search.oninput=()=>{query=search.value;draw()};if(select)select.onchange=()=>{statusFilter=select.value;draw()};main.append(records);draw()}
+if(app)auth();else home();
+
+$('portable-guide')?.addEventListener('click',()=>{modal('Security & offline guide');dialog.append($('security-guide').content.cloneNode(true))});
+
+})();</script></body></html>
